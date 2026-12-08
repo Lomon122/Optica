@@ -25,6 +25,10 @@ def login():
         else:
             st.error("Contraseña incorrecta")
             st.write("DEBUG:", bool(esperado), len(esperado), len(pwd.strip()))
+            try:
+                st.write("Claves en secrets:", list(st.secrets.keys()))
+            except Exception as e:
+                st.write("Error de secrets:", type(e).__name__, str(e))
     return False
 
 
