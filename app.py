@@ -17,12 +17,14 @@ def login():
         return True
     st.title("Óptica Convenios")
     pwd = st.text_input("Contraseña", type="password")
+    esperado = (get_secret("APP_PASSWORD") or "").strip()
     if st.button("Entrar"):
-        if pwd and pwd == get_secret("APP_PASSWORD"):
+        if pwd.strip() and pwd.strip() == esperado:
             st.session_state.auth = True
             st.rerun()
         else:
             st.error("Contraseña incorrecta")
+            st.write("DEBUG:", bool(esperado), len(esperado), len(pwd.strip()))
     return False
 
 
